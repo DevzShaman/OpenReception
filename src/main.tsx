@@ -265,7 +265,7 @@ function App() {
         </Context.Provider>
       )}
       <div className="status">
-        OpenReception 0.2.3 · {t("Offline")} {s && !s.demo && " · SQLCipher"}
+        OpenReception 0.2.4 · {t("Offline")} {s && !s.demo && " · SQLCipher"}
         <span className="push">
           {s?.user
             ? "Ctrl+" +

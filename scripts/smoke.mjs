@@ -2,6 +2,7 @@ import { schema, defaults, modules } from "../src/model.ts";
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import {
+  readFileSync,
   copyFileSync,
   mkdtempSync,
   writeFileSync,
@@ -197,6 +198,23 @@ try {
   await field("Desk").selectOption("__other");
   await field("Custom · Desk").fill("HQ FRONT DESK");
   await shot("organization");
+  await p.locator("summary").filter({ hasText: "Logo" }).click();
+  const logo = p.locator("[data-logo]");
+  const image = Buffer.alloc(5 * 1024 * 1024);
+  readFileSync("mark.png").copy(image);
+  await logo.setInputFiles({
+    name: "large.png",
+    mimeType: "image/png",
+    buffer: Buffer.alloc(image.length + 1),
+  });
+  await p.getByText("Choose a PNG or JPEG logo up to 5 MB.").waitFor();
+  await logo.setInputFiles({
+    name: "example.png",
+    mimeType: "image/png",
+    buffer: image,
+  });
+  await p.locator(".logoPreview").waitFor();
+  await p.locator("summary").filter({ hasText: "Logo" }).click();
   await p.getByText("Contact and registration", { exact: true }).click();
   await field("Address").fill("Example Street");
   await p.getByText("Contact and registration", { exact: true }).click();
@@ -285,6 +303,13 @@ try {
   await p.locator("input[type=password]").fill(password);
   await click("Unlock and start shift");
   await p.getByText("Reception overview").waitFor();
+  await p.locator(".registers button").first().click();
+  pdfMessage = "";
+  await click("PDF");
+  for (let i = 0; i < 100 && !pdfMessage.startsWith("Saved "); i++)
+    await sleep(100);
+  assert.ok(pdfMessage.startsWith("Saved "), pdfMessage);
+  console.log("Branded PDF", pdfMessage);
   await p.locator('button[title="Administration"]').click();
   await click("Maintenance");
   await p.getByText("Record maintenance").waitFor();

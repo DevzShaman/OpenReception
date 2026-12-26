@@ -1,3 +1,6 @@
+# OpenReception 0.2.4 evaluation
+
+Company letterhead appears above each printed record. The logo picker accepts PNG or JPEG files up to 5 MiB and stores a display copy up to 1,200 pixels on its longest side. Reports wait for the images and fonts to load. Includes the searchable language picker and optional meeting contacts from 0.2.3.
 # 0.2.3 evaluation
 
 Added optional meeting choices, work purposes and department suggestions. Setup and the header offer searchable language selection. Added selected Gujarati, Tamil and Spanish labels.
@@ -17,3 +20,4 @@ Added encrypted transfers, schema migration, lobby isolation, break and handover
 # 0.1.0 · Unreleased
 
 Initial Windows evaluation build. See VERIFICATION.md for coverage and release blockers.
+

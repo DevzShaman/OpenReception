@@ -9,4 +9,4 @@ Configure Windows signing through a controlled signing service before bundling. 
 For manual upgrades, obtain the verified package from the approved repository. Compare the hash with an independently trusted signed manifest and verify the publisher. Back up first, close the desk, install and confirm account and record continuity. If verification fails do not install. Until signing and the repository are established, no verified update channel exists.
 
 
-For 0.2.3 test both bundled offline installers and the separate portable archive. Regenerate checksums after any signing changes. Rehearse rollback using a copy of the pre-upgrade workspace and its original Windows identity.
+For 0.2.4 test both bundled offline installers and the separate portable archive. Regenerate checksums after any signing changes. Rehearse rollback using a copy of the pre-upgrade workspace and its original Windows identity.

@@ -90,7 +90,7 @@ export function Preferences({ t }: { t: (key: string) => string }) {
             </p>
             <p>{t("Reminders need the desk running and unlocked.")}</p>
           </details>
-          <small>OpenReception 0.2.3 · Windows x64</small>
+          <small>OpenReception 0.2.4 · Windows x64</small>
         </div>
       )}
     </>

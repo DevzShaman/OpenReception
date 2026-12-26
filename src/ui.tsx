@@ -545,18 +545,75 @@ export function Configuration({
                 <input
                   type="file"
                   accept="image/png,image/jpeg"
-                  onChange={(e) => {
-                    let f = e.target.files?.[0];
-                    if (f && f.size < 500000) {
-                      let r = new FileReader();
-                      r.onload = () =>
-                        set({ ...c, Logo: String(r.result) } as Config);
-                      r.readAsDataURL(f);
-                    } else issue(e.currentTarget, "Choose a logo under 500 KB");
+                  data-logo="true"
+                  onChange={async (e) => {
+                    const input = e.currentTarget,
+                      file = input.files?.[0];
+                    if (!file) return;
+                    if (file.size > 5 * 1024 * 1024) {
+                      input.value = "";
+                      issue(input, "Choose a PNG or JPEG logo up to 5 MB.");
+                      return;
+                    }
+                    try {
+                      if (!["image/png", "image/jpeg"].includes(file.type))
+                        throw Error();
+                      const image = await createImageBitmap(file);
+                      try {
+                        if (!input.isConnected || input.files?.[0] !== file)
+                          return;
+                        const canvas = document.createElement("canvas"),
+                          scale = Math.min(
+                            1,
+                            1200 / Math.max(image.width, image.height),
+                          );
+                        canvas.width = Math.max(
+                          1,
+                          Math.round(image.width * scale),
+                        );
+                        canvas.height = Math.max(
+                          1,
+                          Math.round(image.height * scale),
+                        );
+                        canvas
+                          .getContext("2d")!
+                          .drawImage(image, 0, 0, canvas.width, canvas.height);
+                        set({ ...c, Logo: canvas.toDataURL(file.type, 0.94) });
+                      } finally {
+                        image.close();
+                      }
+                    } catch {
+                      input.value = "";
+                      issue(input, "Choose a valid PNG or JPEG logo.");
+                    }
                   }}
                 />
               </label>
-              {c.Logo && <img src={c.Logo} />}
+              <p>
+                PNG / JPEG · {tr("Up to 5 MB")} ·{" "}
+                {tr("Shown on prints and PDFs")}
+              </p>
+              {c.Logo && (
+                <div className="bar">
+                  <img
+                    className="logoPreview"
+                    alt={c.Organization}
+                    src={c.Logo}
+                  />
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      const input = e.currentTarget
+                        .closest("details")
+                        ?.querySelector("input");
+                      if (input) input.value = "";
+                      set({ ...c, Logo: "" });
+                    }}
+                  >
+                    {tr("Remove logo")}
+                  </button>
+                </div>
+              )}
             </details>
           </div>
         </>

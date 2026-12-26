@@ -523,15 +523,103 @@ summary {
   .paper {
     display: block;
   }
-  .paper article {
+  @page {
+    margin: 0;
+  }
+  .app .paper article {
+    font:
+      10.5pt/1.45 "Hanken Grotesk Variable",
+      "Noto Sans Devanagari Variable",
+      sans-serif;
+    display: block;
     break-inside: avoid;
-    color: black;
+    overflow-wrap: anywhere;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: #182820;
     background: white;
-    border-color: #888;
+    padding: 14mm 16mm;
+    margin: 0;
+    print-color-adjust: exact;
   }
-  .paper img {
-    height: 42px;
+  .paper article + article {
+    break-before: page;
   }
+  .letterhead,
+  .recordHeading {
+    display: flex;
+    align-items: center;
+    gap: 5mm;
+  }
+  .letterhead {
+    padding-bottom: 5mm;
+    border-bottom: 2pt solid #075139;
+  }
+  .letterhead h2 {
+    margin: 0 0 1mm;
+    font-size: 18pt;
+    color: #07452e;
+    line-height: 1.18;
+  }
+  .companyMark {
+    width: 24mm;
+    height: 21mm;
+    object-fit: contain;
+  }
+  .contactLine,
+  .recordMeta,
+  .recordFooter {
+    font-size: 9pt;
+    color: #43574f;
+  }
+  .recordHeading {
+    justify-content: space-between;
+    margin-top: 6mm;
+    font-size: 15pt;
+  }
+  .recordHeading b {
+    font:
+      bold 11pt Consolas,
+      monospace;
+    color: #075139;
+  }
+  .recordMeta {
+    margin: 1mm 0 6mm;
+  }
+  .printedFields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 9mm;
+  }
+  .printedFields > div {
+    break-inside: avoid;
+    padding: 3mm 0;
+    border-top: 1px solid #ced9d2;
+  }
+  .printedFields span {
+    display: block;
+    font-size: 9pt;
+    color: #43574f;
+  }
+  .printedFields strong {
+    font-size: 11pt;
+    white-space: pre-wrap;
+  }
+  .printedFields .wide {
+    grid-column: 1/-1;
+  }
+  .recordFooter {
+    margin-top: 8mm;
+    border-top: 1pt solid #075139;
+    padding-top: 3mm;
+    white-space: pre-line;
+  }
+}
+.logoPreview {
+  max-width: 200px;
+  max-height: 100px;
+  object-fit: contain;
 }
 .calendar {
   display: grid;

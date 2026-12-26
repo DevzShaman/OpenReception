@@ -221,6 +221,18 @@ export function Desk() {
         ),
       ),
     );
+  async function readyToPrint() {
+    await new Promise<void>((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+    );
+    await document.fonts.ready;
+    await Promise.all(
+      Array.from(
+        document.querySelectorAll<HTMLImageElement>(".paper img"),
+        (img) => img.decode(),
+      ),
+    );
+  }
   async function pdf() {
     if (
       !confirm("Save an unencrypted PDF under Reports in the workspace folder?")
@@ -228,8 +240,7 @@ export function Desk() {
       return;
     show(list);
     try {
-      await new Promise((r) => setTimeout(r, 150));
-      await document.fonts.ready;
+      await readyToPrint();
       const path = await invoke<string>("render_pdf", {
         kind: k,
         ids: list.map((r) => r.id),
@@ -248,10 +259,12 @@ export function Desk() {
       });
       if (!res.ok) return location.reload();
       show(rows);
-      setTimeout(() => {
+      try {
+        await readyToPrint();
         window.print();
+      } finally {
         show([]);
-      }, 150);
+      }
     } catch (e) {
       alert(e);
     }
@@ -805,14 +818,30 @@ export function Desk() {
       <div className="paper">
         {paper.map((r) => (
           <article key={r.id}>
-            {c.Logo && <img src={c.Logo} />}
-            <h2>
-              {c["Print header"]} {c.Organization} · {label(r.kind)} ·{" "}
-              {code(c, r)}
-            </h2>
-            {r.data.Photo && <img className="photo" src={r.data.Photo} />}
-            {stamp(r.created, c)} · {r.owner}
-            <div className="grid">
+            <div className="letterhead">
+              {c.Logo && <img alt="" className="companyMark" src={c.Logo} />}
+              <div>
+                <h2>{c.Organization}</h2>
+                {c["Print header"] && <div>{c["Print header"]}</div>}
+                <div className="contactLine">
+                  {["Address", "Phone", "Email", "Website"]
+                    .map((x) => (c as unknown as Fields)[x])
+                    .filter(Boolean)
+                    .join("  ·  ")}
+                </div>
+              </div>
+            </div>
+            <div className="recordHeading">
+              <strong>{label(r.kind)}</strong>
+              <b>{code(c, r)}</b>
+            </div>
+            <div className="recordMeta">
+              {stamp(r.created, c)} · {r.owner} · {c.Desk}
+            </div>
+            {r.data.Photo && (
+              <img className="photo" alt="" src={r.data.Photo} />
+            )}
+            <div className="printedFields">
               {(c["Print fields"]
                 ? c["Print fields"]
                     .split(",")
@@ -827,8 +856,10 @@ export function Desk() {
                     v !== "",
                 )
                 .map(([x, v]) => (
-                  <div key={x}>
-                    {t(x)} ·{" "}
+                  <div key={x} className={x === "Notes" ? "wide" : ""}>
+                    <span>
+                      {t(x === "Assigned" && r.kind === "Visits" ? "Host" : x)}
+                    </span>
                     <strong>
                       {x === "Status"
                         ? t(v)
@@ -845,7 +876,9 @@ export function Desk() {
                   </div>
                 ))}
             </div>
-            {c["Print footer"]}
+            {c["Print footer"] && (
+              <div className="recordFooter">{c["Print footer"]}</div>
+            )}
           </article>
         ))}
       </div>

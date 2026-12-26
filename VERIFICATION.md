@@ -1,3 +1,6 @@
+# OpenReception 0.2.4 evaluation
+
+The desktop test accepted a PNG padded to 5,242,880 bytes and rejected a file one byte larger. An exported visit PDF contained the company image, name, address, record ID, meeting contact and purpose. The rendered page was visually inspected. A separate two-record PDF produced two pages. Physical printers and clean-system deployments remain unverified. The Windows application is unsigned. Use fictional records only.
 # OpenReception 0.2.3 evaluation
 
 Eight Rust and four model tests passed. Desktop automation exercised language search, Hindi, Marathi, Gujarati, Tamil and Spanish selection, unassigned check-in and a work visit to senior management. Register and permission coverage follows the 0.2.2 checks below. Existing receptionist and admin role labels are handled at display time. Stored records are unchanged. Gujarati, Tamil and Spanish are partial. Keep using fictional data. Windows packages remain unsigned.
@@ -39,6 +42,7 @@ Eight Rust tests and three Node tests passed. The Windows desktop test verified 
 | Distribution | Test clean Windows 10 and 11 installations, MSI upgrade and removal with elevation, offline runtime bootstrap, CI and rollback. No clean VM or elevated MSI test environment was available. Supply trusted signing credentials, an authorized repository and release approval. Review license, notices and reference redistribution rights before sharing. |
 
 See INSTALLATION.md and USER_GUIDE.md for operation, BUILD.md for reproduction and RELEASE.md for publication controls. Compare release/0.2.0 files with SHA256SUMS.txt. The manifest is unsigned.
+
 
 
 

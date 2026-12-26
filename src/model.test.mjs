@@ -37,3 +37,11 @@ test("register labels switch without translating free text", () => {
     else delete globalThis.localStorage;
   }
 });
+import { visitorLabel, title } from "./model.ts";
+test("staff labels never replace a visitor identity", () => {
+  const c = { ...defaults(3), Host: "ADMIN", Entity: "RECEPTIONIST" };
+  assert.equal(visitorLabel(c), "Visitor");
+  assert.equal(title(c, "Visits"), "Visitor register");
+  assert.equal(title(c, "Employees"), "Employee directory");
+  assert.equal(visitorLabel(defaults(0)), "Patient");
+});

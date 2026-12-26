@@ -36,6 +36,7 @@ export const Context = createContext<{
   send: Send;
   t: (key: string) => string;
   busy: boolean;
+  showLanguages: () => void;
 }>(null!);
 export const useDesk = () => useContext(Context);
 const presets: Record<string, string[]> = {
@@ -64,6 +65,11 @@ const presets: Record<string, string[]> = {
     "Department",
   ],
   Purpose: [
+    "Work-related visit",
+    "Project discussion",
+    "Document submission",
+    "Personal visit",
+    "Business meeting",
     "Meeting",
     "Delivery",
     "Interview",
@@ -205,7 +211,7 @@ export function Inputs({
         };
         const source = kind && lookup[base];
         const descriptions: Fields = Object.create(null);
-        const options = source
+        let options = source
           ? Array.from(
               new Set(
                 s.rows
@@ -237,6 +243,33 @@ export function Inputs({
                 } as Record<string, string[]>
               )[kind] || ["General", "Service", "Support", "Sales"]
             : presets[base];
+        if (kind === "Visits" && k === "Assigned")
+          options = [
+            ...new Set([
+              ...(options || []),
+              "Senior management",
+              "Director",
+              "Project manager",
+              "Site supervisor",
+              "HR",
+              "Accounts",
+              "Reception",
+            ]),
+          ];
+        if (kind === "Visits" && k === "Department")
+          options = [
+            ...new Set([
+              ...(options || []),
+              "Administration",
+              "Operations",
+              "HR",
+              "Accounts",
+              "Sales",
+              "Projects",
+              "Engineering",
+              "Security",
+            ]),
+          ];
         if (
           (setup || kind || k === "Shift") &&
           Array.isArray(options) &&
@@ -495,6 +528,10 @@ export function Configuration({
                 <Inputs
                   setup
                   keys={keys}
+                  labels={{
+                    Entity: "Person arriving",
+                    Host: "Person being visited",
+                  }}
                   d={c as unknown as Fields}
                   change={(d) => set(d as unknown as Config)}
                 />
@@ -583,6 +620,7 @@ export function Configuration({
 }
 import { Transfer } from "./transfer";
 export function Setup() {
+  const { showLanguages } = useDesk();
   const { s, send, t, busy } = useDesk(),
     [team, staff] = useState<{ d: Fields; r: Rights }[]>([]),
     [step, go] = useState(0),
@@ -633,7 +671,9 @@ export function Setup() {
           <>
             <h1>{t("Welcome to OpenReception")}</h1>
             <Transfer incoming />
-            <p>{t("Choose your language above and set up your front desk.")}</p>
+            <button type="button" onClick={showLanguages}>
+              {t("Choose language")}
+            </button>
             <article>
               <h2>{tr("Source-available · Draft license")}</h2>
               {tr(

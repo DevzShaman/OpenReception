@@ -666,3 +666,28 @@ input[aria-invalid="true"] + .fieldHint {
 .moreFields[open] summary {
   margin-bottom: 6px;
 }
+.languagePicker {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  width: min(420px, 90vw);
+  padding: 22px;
+  max-height: 85vh;
+}
+.languagePicker::backdrop {
+  background: #081e18a8;
+}
+.languagePicker input {
+  margin: 12px 0;
+}
+.languagePicker .languageRow {
+  width: 100%;
+  padding: 13px;
+  margin-top: 5px;
+}
+.languagePicker .languageRow[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--green);
+  border-color: var(--green);
+}

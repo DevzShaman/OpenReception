@@ -1,3 +1,7 @@
+# 0.2.3 evaluation
+
+Added optional meeting choices, work purposes and department suggestions. Setup and the header offer searchable language selection. Added selected Gujarati, Tamil and Spanish labels.
+
 # 0.2.2 evaluation
 
 Grouped optional record fields and attachments. Added editable dropdowns, saved-record choices and inline validation. Extended account, profile, maintenance and custom field controls. Added desktop checks for register forms.

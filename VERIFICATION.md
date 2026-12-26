@@ -1,3 +1,7 @@
+# OpenReception 0.2.3 evaluation
+
+Eight Rust and four model tests passed. Desktop automation exercised language search, Hindi, Marathi, Gujarati, Tamil and Spanish selection, unassigned check-in and a work visit to senior management. Register and permission coverage follows the 0.2.2 checks below. Existing receptionist and admin role labels are handled at display time. Stored records are unchanged. Gujarati, Tamil and Spanish are partial. Keep using fictional data. Windows packages remain unsigned.
+
 # OpenReception 0.2.2 evaluation
 
 Use fictional records only. The Windows application remains unsigned. Deployment and legal review gates below still apply.

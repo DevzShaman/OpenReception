@@ -474,3 +474,81 @@ Enter appointments and filters in Windows local time. The register converts time
 export function tr(label: string) {
   return strings[label]?.[Number(localStorage.lang || 0) - 1] || label;
 }
+
+for (const line of `Choose language|भाषा चुनें|भाषा निवडा|ભાષા પસંદ કરો|மொழியைத் தேர்வு செய்க|Elegir idioma
+Search languages|भाषा खोजें|भाषा शोधा|ભાષા શોધો|மொழியைத் தேடுக|Buscar idiomas
+No matches|कोई परिणाम नहीं|परिणाम नाहीत|પરિણામ નથી|முடிவுகள் இல்லை|Sin resultados
+Who are they meeting? (optional)|किससे मिलना है? (वैकल्पिक)|कोणाला भेटायचे आहे? (ऐच्छिक)|કોને મળવા આવ્યા છે? (વૈકલ્પિક)|யாரைச் சந்திக்கிறார்கள்? (விருப்பம்)|¿A quién visita? (opcional)
+Work-related visit|काम के लिए|कामासाठी|કામ માટે|வேலை தொடர்பான வருகை|Visita de trabajo
+Senior management|वरिष्ठ प्रबंधन|वरिष्ठ व्यवस्थापन|વરિષ્ઠ સંચાલન|மூத்த நிர்வாகம்|Alta dirección
+Project manager|परियोजना प्रबंधक|प्रकल्प व्यवस्थापक|પ્રોજેક્ટ મેનેજર|திட்ட மேலாளர்|Responsable del proyecto
+Site supervisor|साइट पर्यवेक्षक|स्थळ पर्यवेक्षक|સ્થળ નિરીક્ષક|தள மேற்பார்வையாளர்|Supervisor de obra
+Person arriving|आने वाला व्यक्ति|भेट देणारी व्यक्ती|મુલાકાતી|வருகையாளர்|Visitante
+Person being visited|जिससे मिलना है|यजमान|યજમાન|சந்திக்க வேண்டியவர்|Anfitrión`.split(
+  "\n",
+)) {
+  const [k, ...values] = line.split("|");
+  strings[k] = values;
+}
+for (const line of `Welcome|સ્વાગત|வரவேற்பு|Bienvenida
+Welcome to OpenReception|OpenReception માં આપનું સ્વાગત છે|OpenReception உங்களை வரவேற்கிறது|Le damos la bienvenida a OpenReception
+Initial workstation setup|પ્રારંભિક સેટઅપ|தொடக்க அமைப்பு|Configuración inicial
+Industry|ઉદ્યોગ|துறை|Sector
+Organization|સંસ્થા|நிறுவனம்|Organización
+Modules|વિભાગો|பிரிவுகள்|Módulos
+Accounts|ખાતાં|கணக்குகள்|Cuentas
+Review|સમીક્ષા|மதிப்பாய்வு|Revisar
+Back|પાછળ|பின்|Atrás
+Continue|આગળ વધો|தொடர்க|Continuar
+Complete setup|સેટઅપ પૂર્ણ કરો|அமைப்பை முடிக்கவும்|Completar configuración
+Explore demo|ડેમો જુઓ|செயல்விளக்கம்|Explorar demo
+Exit demo|ડેમો બંધ કરો|வெளியேறு|Salir de la demo
+Select your organization industry|સંસ્થાનો ઉદ્યોગ પસંદ કરો|நிறுவனத் துறையைத் தேர்வு செய்க|Seleccione el sector de su organización
+Desk|ડેસ્ક|மேசை|Mostrador
+Working days|કામના દિવસો|வேலை நாட்கள்|Días laborables
+Hours|સમય|நேரம்|Horario
+Currency|ચલણ|நாணயம்|Moneda
+Administrator|વ્યવસ્થાપક|நிர்வாகி|Administrador
+Username|વપરાશકર્તા નામ|பயனர் பெயர்|Usuario
+Password|પાસવર્ડ|கடவுச்சொல்|Contraseña
+Confirm password|પાસવર્ડની પુષ્ટિ કરો|கடவுச்சொல்லை உறுதிப்படுத்துக|Confirmar contraseña
+Receptionist|રિસેપ્શનિસ્ટ|வரவேற்பாளர்|Recepcionista
+Employee ID|કર્મચારી ક્રમાંક|பணியாளர் எண்|ID de empleado
+Shift|પાળી|பணி நேரம்|Turno
+Select receptionist|રિસેપ્શનિસ્ટ પસંદ કરો|வரவேற்பாளரைத் தேர்வு செய்க|Elegir recepcionista
+Unlock and start shift|અનલૉક કરી પાળી શરૂ કરો|திறந்து பணியைத் தொடங்குக|Desbloquear e iniciar turno
+Reception overview|સ્વાગત કક્ષ|வரவேற்பு மேலோட்டம்|Resumen de recepción
+Check in|નોંધણી|வருகைப் பதிவு|Registrar
+Visitor|મુલાકાતી|வருகையாளர்|Visitante
+Visitor name|મુલાકાતીનું નામ|வருகையாளர் பெயர்|Nombre del visitante
+Visitor register|મુલાકાતી નોંધણી|வருகைப் பதிவேடு|Registro de visitas
+Patient|દર્દી|நோயாளர்|Paciente
+Patient name|દર્દીનું નામ|நோயாளர் பெயர்|Nombre del paciente
+Patient register|દર્દી નોંધણી|நோயாளர் பதிவேடு|Registro de pacientes
+Name|નામ|பெயர்|Nombre
+Phone|ફોન|தொலைபேசி|Teléfono
+Purpose|હેતુ|நோக்கம்|Motivo
+Department|વિભાગ|துறை|Departamento
+Category|શ્રેણી|வகை|Categoría
+Select|પસંદ કરો|தேர்வு செய்க|Seleccionar
+Custom|અન્ય|தனிப்பயன்|Otro
+Save|સાચવો|சேமி|Guardar
+Cancel|રદ કરો|ரத்து செய்க|Cancelar
+New|નવું|புதியது|Nuevo
+Required|જરૂરી|தேவை|Obligatorio
+Status|સ્થિતિ|நிலை|Estado
+Meeting|બેઠક|சந்திப்பு|Reunión
+Delivery|ડિલિવરી|விநியோகம்|Entrega
+More details|વધુ વિગતો|கூடுதல் விவரங்கள்|Más detalles
+Notes|નોંધો|குறிப்புகள்|Notas
+Visits|મુલાકાતો|வருகைகள்|Visitas
+Appointments|મુલાકાતનો સમય|சந்திப்புகள்|Citas
+Calls|કૉલ્સ|அழைப்புகள்|Llamadas
+Employees|કર્મચારીઓ|பணியாளர்கள்|Empleados
+Reports|અહેવાલો|அறிக்கைகள்|Informes
+Lock|લૉક કરો|பூட்டு|Bloquear
+Checked in|આવ્યા|வந்தார்|Entrada
+Checked out|ગયા|சென்றார்|Salida`.split("\n")) {
+  const [k, ...values] = line.split("|");
+  strings[k] = [strings[k]?.[0] || k, strings[k]?.[1] || k, ...values];
+}

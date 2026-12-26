@@ -295,13 +295,20 @@ export function fields(cfg: Config, k: string) {
     ),
   );
 }
+export function visitorLabel(c: Config) {
+  return /^(receptionist|admin|administrator)$/i.test(c.Entity.trim())
+    ? "Visitor"
+    : c.Entity || "Visitor";
+}
 export function title(cfg: Config, k: string) {
   return (
     cfg.labels[k] ||
     (k === "Visits"
-      ? cfg.Entity + " register"
+      ? visitorLabel(cfg) + " register"
       : k === "Employees"
-        ? cfg.Host + " directory"
+        ? (/^(admin|administrator)$/i.test(cfg.Host.trim())
+            ? "Employee"
+            : cfg.Host) + " directory"
         : k)
   );
 }

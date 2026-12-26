@@ -7,7 +7,15 @@ import { Photo } from "./photo";
 import { recurrence } from "./schedule";
 import { localDate } from "./model";
 import { useState } from "react";
-import { fields, code, title, schema, type Fields, type Row } from "./model";
+import {
+  visitorLabel,
+  fields,
+  code,
+  title,
+  schema,
+  type Fields,
+  type Row,
+} from "./model";
 import { Inputs, useDesk } from "./ui";
 export type Draft = {
   source?: number;
@@ -200,8 +208,15 @@ export function Editor({
                 );
               }}
               labels={{
-                Assigned: k === "Bookings" ? "Room" : c.Host,
-                Name: k === "Visits" ? c.Entity + " name" : "Name",
+                Assigned:
+                  k === "Bookings"
+                    ? "Room"
+                    : k === "Visits"
+                      ? "Who are they meeting? (optional)"
+                      : /^(admin|administrator)$/i.test(c.Host.trim())
+                        ? "Assigned"
+                        : c.Host,
+                Name: k === "Visits" ? visitorLabel(c) + " name" : "Name",
               }}
             />
             {!id &&

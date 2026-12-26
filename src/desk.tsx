@@ -34,6 +34,7 @@ import {
   BarChart3,
 } from "lucide-react";
 import {
+  visitorLabel,
   schema,
   title,
   fields,
@@ -376,7 +377,9 @@ export function Desk() {
     can(m, "create") && (
       <button className="primary" onClick={() => open({ kind: m })}>
         <Plus />
-        {m === "Visits" ? t("Check in") + " " + t(c.Entity) : t("Issue token")}
+        {m === "Visits"
+          ? t("Check in") + " " + t(visitorLabel(c))
+          : t("Issue token")}
       </button>
     );
   return (

@@ -63,11 +63,22 @@ try {
     Math.round(performance.now() - started),
     "ms",
   );
-  await p.getByLabel("Language").selectOption("1");
+  await click("Choose language");
+  const search = p.getByRole("searchbox");
+  await shot("languages");
+  await search.fill("ગુજરાતી");
+  await search.press("Enter");
+  await p.getByText("OpenReception માં આપનું સ્વાગત છે").waitFor();
+  await p.getByLabel("Language", { exact: true }).selectOption("4");
+  await p.getByText("OpenReception உங்களை வரவேற்கிறது").waitFor();
+  await p.getByLabel("Language", { exact: true }).selectOption("5");
+  await click("Buscar idiomas");
+  await search.fill("Hindi");
+  await search.press("Enter");
   await p.getByText("OpenReception में आपका स्वागत है").waitFor();
-  await p.getByLabel("Language").selectOption("2");
+  await p.getByLabel("Language", { exact: true }).selectOption("2");
   await p.getByText("OpenReception मध्ये आपले स्वागत आहे").waitFor();
-  await p.getByLabel("Language").selectOption("0");
+  await p.getByLabel("Language", { exact: true }).selectOption("0");
   await p.getByRole("checkbox").check();
   await click("Continue");
   await shot("industry");
@@ -132,7 +143,7 @@ try {
   await p.locator(".registers button").first().click();
   await shot("register");
   for (const lang of ["1", "2", "0"]) {
-    await p.getByLabel("Language").selectOption(lang);
+    await p.getByLabel("Language", { exact: true }).selectOption(lang);
     await p.getByText("Tara Singh", { exact: true }).first().waitFor();
   }
   let pdfMessage = "";
@@ -236,7 +247,14 @@ try {
   await click("Resume shift");
   await click("Check in Visitor");
   await p.getByLabel("Visitor name").fill("Sample Visitor");
-  await panel.locator("[data-field=Purpose]").selectOption("Delivery");
+  await panel
+    .getByLabel("Who are they meeting? (optional)", { exact: true })
+    .selectOption("Senior management");
+  await panel
+    .locator("[data-field=Purpose]")
+    .selectOption("Work-related visit");
+  await p.locator(".toast").waitFor({ state: "hidden" });
+  await shot("work-visit");
   await panel.locator("summary").filter({ hasText: "More details" }).click();
   await panel.locator("[data-field=Notes]").fill("Sample note");
   await click("Save");
@@ -244,7 +262,8 @@ try {
   const visit = (await request({ op: "state" })).rows.find(
     (r) => r.kind === "Visits" && r.data.Name === "Sample Visitor",
   );
-  assert.equal(visit.data.Purpose, "Delivery");
+  assert.equal(visit.data.Purpose, "Work-related visit");
+  assert.equal(visit.data.Assigned, "Senior management");
   assert.equal(visit.data.Notes, "Sample note");
   await click("Checked out");
   await p

@@ -1,12 +1,12 @@
 # OpenReception
 
-Windows desktop receptionist software for a single office. This source-available 0.2.2 evaluation build is incomplete. Use fictional records only. No public downloads have been authorized. See [verification and open work](VERIFICATION.md).
+Windows desktop receptionist software for a single office. This source-available 0.2.3 evaluation build is incomplete. Use fictional records only. No public downloads have been authorized. See [verification and open work](VERIFICATION.md).
 
 ![Reception dashboard in the running desktop application](screenshots/overview.png)
 
 ## Using the build
 
-Start with [installation](INSTALLATION.md) and the [desk guide](USER_GUIDE.md). Local artifacts are in release/0.2.2 after packaging. Use a writable location and an x64 Windows workstation with WebView2. Windows 10 and 11 are targets, with no clean-system certification yet. The unsigned application may trigger SmartScreen.
+Start with [installation](INSTALLATION.md) and the [desk guide](USER_GUIDE.md). Local artifacts are in release/0.2.3 after packaging. Use a writable location and an x64 Windows workstation with WebView2. Windows 10 and 11 are targets, with no clean-system certification yet. The unsigned application may trigger SmartScreen.
 
 OpenReception runs without a separate server. The Windows profile protects the SQLCipher workspace key. Keep the profile and key safe. PDF reports and spreadsheets are unencrypted. See [privacy](PRIVACY.md) and [security](SECURITY.md).
 

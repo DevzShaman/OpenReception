@@ -1,4 +1,4 @@
-# OpenReception 0.2.2 desk guide
+# OpenReception 0.2.3 desk guide
 
 This Windows evaluation build is unsigned. Use fictional information only. For a new desk, choose a language, review the license draft, choose an industry and check the recommended modules. Choose Custom to type a desk name or schedule. Expand optional sections to add details. On Accounts, use at least 12 characters with a letter and number for the administrator password and 6–12 digits for each receptionist PIN. Give every employee a different ID. Add receptionists on the Accounts step. Store the administrator recovery key offline, separate from the computer. Confirm your hours using 09:00 – 18:00 notation. Enter holidays as comma-separated YYYY-MM-DD dates. Set a local snapshot interval or choose manual backups.
 
@@ -39,3 +39,5 @@ For a different Windows profile or computer, create a transfer backup while sign
 ## Entering records
 
 Start with the visible fields. Open More details for optional contact information and notes. Open Files and photos to attach a file or use a supported camera. Required fields stay visible. Choose Custom when a suggested value does not fit. Employee, service, room and bill lists use records visible to your account. When a field reports an error, correct it and save again. Scheduling and financial rules also run when saving.
+
+Choose a language on the Welcome screen or use the language icon in the top bar. Search by language name or code. Gujarati, Tamil and Spanish include selected setup and everyday labels, with English fallback. For visits, leave the meeting field blank for general business or choose a person, role or Custom. Purpose describes the work. No administrator permission is implied by the host.

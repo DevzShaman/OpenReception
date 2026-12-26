@@ -1,0 +1,41 @@
+{
+  "productName": "OpenReception",
+  "version": "0.2.2",
+  "identifier": "org.openreception.desktop",
+  "build": {
+    "frontendDist": "../dist",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "OpenReception",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 800,
+        "minHeight": 580
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "icon": ["icons/icon.ico"],
+    "windows": {
+      "nsis": { "compression": "zlib" },
+      "webviewInstallMode": {
+        "type": "offlineInstaller"
+      }
+    },
+    "resources": {
+      "../THIRD_PARTY.md": "THIRD_PARTY.md",
+      "../USER_GUIDE.md": "USER_GUIDE.md",
+      "../LICENSE": "LICENSE",
+      "../PRIVACY.md": "PRIVACY.md"
+    },
+    "licenseFile": "../LICENSE"
+  }
+}

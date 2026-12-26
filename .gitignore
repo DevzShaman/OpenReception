@@ -1,0 +1,17 @@
+/node_modules
+/dist
+/src-tauri/target
+/src-tauri/gen
+/.tools
+/*.log
+/*.zip
+/release
+/qa
+*.db*
+*.key
+.env*
+*.pfx
+*.pem
+*.log
+
+/design-reference/

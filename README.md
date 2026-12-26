@@ -4,13 +4,17 @@ Offline front desk software for Windows x64. Record a walk-in, find the person t
 
 [Product tour](https://devzshaman.github.io/openreception-site/) · [Download 0.2.4](https://github.com/DevzShaman/OpenReception/releases/tag/v0.2.4) · [Desk guide](USER_GUIDE.md) · [Verification](VERIFICATION.md)
 
-> **Evaluation release.** Use fictional records only. The packages are unsigned. Downloads require access to the private repository. The public tour uses sample data.
+> **Evaluation release.** Use fictional records only. The packages are unsigned. The public tour uses sample data.
 
 ![Reception overview with a live queue and appointments](screenshots/overview.png)
 
+## Try a shift in demo mode
+
+Choose **Explore demo** on the welcome screen. Check in a visitor, call their number on the lobby display and review the visit in Reports. Try a shift handover to see what the next receptionist will inherit.
+
 ## Install on Windows
 
-1. Sign in to GitHub and expand **Assets** on the [release page](https://github.com/DevzShaman/OpenReception/releases/tag/v0.2.4). Download one of the packages below and SHA256SUMS.txt.
+1. Expand **Assets** on the [release page](https://github.com/DevzShaman/OpenReception/releases/tag/v0.2.4). Download one of the packages below and [SHA256SUMS.txt](https://github.com/DevzShaman/OpenReception/releases/download/v0.2.4/SHA256SUMS.txt).
 2. In PowerShell, open the download folder and run the command below. Compare the resulting hash with the line for your exact filename. Stop if the values differ. The checksum verifies file integrity. It cannot verify the publisher.
 3. Close any running copy of OpenReception. Run the installer or extract the entire portable archive. Follow your organization's installation policies. Windows may show an unknown publisher warning.
 4. Launch OpenReception. Choose **Explore demo** to try an isolated sample desk, or follow the setup instructions below.

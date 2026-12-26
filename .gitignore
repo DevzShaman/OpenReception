@@ -15,3 +15,13 @@
 *.log
 
 /design-reference/
+
+# Local workspaces, exports and credentials
+Workspace/
+Reports/
+Backups/
+*.sqlite*
+*.p12
+*.kdbx
+*.jks
+*.credentials.json

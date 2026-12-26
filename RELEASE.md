@@ -1,12 +1,12 @@
-# Release procedure
+# Windows releases
 
-Keep this evaluation build private pending owner and legal approval, complete security review, feature completion and clean installation tests. No repository, certificate or update channel is configured. Never commit signing keys.
+[GitHub Releases](https://github.com/DevzShaman/OpenReception/releases) hosts unsigned evaluation builds. Use fictional data only. Production readiness still requires security and license review, trusted signing and clean installation tests.
 
-After authorization, create a GitHub repository, review git status and the staged diff for secrets, generated data and redistribution rights, then commit and push main. Enable branch protection, private vulnerability reporting and protected version tags. Update version fields in package.json, package-lock.json, src-tauri/Cargo.toml, Cargo.lock, tauri.conf.json and the footer. Tag the approved commit with a signed vMAJOR.MINOR.PATCH tag. Push the tag to run the Windows workflow. Inspect logs and download its artifacts. No workflow publishes automatically.
+1. Update the version in package.json, package-lock.json, src-tauri/Cargo.toml, Cargo.lock, tauri.conf.json and the footer. Update CHANGELOG.md and the download links in README.md and the product tour.
+2. Review the diff, history and package contents for credentials, local workspaces, personal data and redistribution rights. Never commit signing keys.
+3. Run the [Windows build](BUILD.md). Check the Windows evaluation build workflow on the exact release commit, including the smoke tests and packaging verification. Tag the commit with vMAJOR.MINOR.PATCH. The workflow uploads artifacts for manual review.
+4. Test the EXE, MSI and portable ZIP on clean Windows profiles. Test upgrade and rollback with a copy of the pre-upgrade workspace and the original Windows identity.
+5. Create a draft release. Include the installers, executable, portable and source archives, notices and SHA256SUMS.txt. Verify every digest after upload. Document changes, known limits, backup and rollback steps. Mark evaluation builds as prereleases.
+6. Check public download links and the [product tour](https://devzshaman.github.io/openreception-site/) after publication.
 
-Configure Windows signing through a controlled signing service before bundling. Verify Authenticode, timestamp and checksums after signing. Create a draft GitHub release from the tag, upload installers, portable archive, notices and signed SHA-256 manifest, and document migration and rollback. Publish only after authorization.
-
-For manual upgrades, obtain the verified package from the approved repository. Compare the hash with an independently trusted signed manifest and verify the publisher. Back up first, close the desk, install and confirm account and record continuity. If verification fails do not install. Until signing and the repository are established, no verified update channel exists.
-
-
-For 0.2.4 test both bundled offline installers and the separate portable archive. Regenerate checksums after any signing changes. Rehearse rollback using a copy of the pre-upgrade workspace and its original Windows identity.
+For production releases, use signed tags, timestamped Authenticode signatures and a signed checksum manifest. Regenerate hashes after signing. A checksum alone does not identify the publisher.

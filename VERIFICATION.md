@@ -4,6 +4,8 @@ Use fictional records only. The Windows application remains unsigned. Deployment
 
 Local checks passed for eight Rust tests, three model tests, Rust formatting, Clippy and the Windows desktop workflow. The desktop test opened all 20 editable register panels and verified the missing-name error and focus. It checked invalid appointment and booking times, invalid bill quantity, a mistyped email, optional notes and preset and custom entries. All 11 profiles were selected. The native command tests exercise additional record operations. This evidence does not cover every validation path, every device or installation on clean Windows systems. Shifts are managed through sign-in and shift actions.
 
+The extracted portable edition passed the desktop test. Both installer payloads matched the application except for the expected Tauri package markers. Both included the same Microsoft-signed offline runtime. MSI validation used administrative extraction. No clean-machine installation or signing is claimed for this build.
+
 The reports below refer to earlier builds.
 
 # OpenReception 0.2.1 setup update
@@ -33,6 +35,7 @@ Eight Rust tests and three Node tests passed. The Windows desktop test verified 
 | Distribution | Test clean Windows 10 and 11 installations, MSI upgrade and removal with elevation, offline runtime bootstrap, CI and rollback. No clean VM or elevated MSI test environment was available. Supply trusted signing credentials, an authorized repository and release approval. Review license, notices and reference redistribution rights before sharing. |
 
 See INSTALLATION.md and USER_GUIDE.md for operation, BUILD.md for reproduction and RELEASE.md for publication controls. Compare release/0.2.0 files with SHA256SUMS.txt. The manifest is unsigned.
+
 
 
 
